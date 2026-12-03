@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Прогнозирование риска неуспешного завершения курса — OULAD (BBB)</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1b2430;
+      --muted: #5a6778;
+      --accent: #1f4e79;
+      --accent-soft: #e8f0f8;
+      --border: #dde5ef;
+      --ok: #1d6f42;
+      --warn: #a64b00;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+    header {
+      background: linear-gradient(135deg, #1f4e79, #2b6ca3);
+      color: #fff;
+      border-radius: 14px;
+      padding: 28px 30px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(31, 78, 121, 0.16);
+    }
+    header .kicker {
+      font-size: 13px;
+      opacity: 0.88;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 25px;
+      line-height: 1.25;
+    }
+    header p {
+      margin: 0;
+      font-size: 14.5px;
+      opacity: 0.92;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: #ffffff; color: var(--accent); }
+    .btn-ghost { background: rgba(255,255,255,0.16); color: #ffffff; border: 1px solid rgba(255,255,255,0.32); }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .kpi .label { font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+    .kpi .val { font-size: 22px; font-weight: 700; color: var(--accent); }
+    .kpi .sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      color: var(--accent);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th { background: var(--accent-soft); font-weight: 600; }
+    tr:nth-child(even) td { background: #fafcff; }
+    .figs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 16px;
+    }
+    figure {
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: #fff;
+    }
+    figure img { width: 100%; height: auto; display: block; border-radius: 6px; }
+    figcaption { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-warn { background: #fff0e5; color: var(--warn); }
+    .badge-ok { background: #e8f6ee; color: var(--ok); }
+    .files-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+    .file-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 13.5px;
+      background: #fcfdff;
+    }
+    .file-item:hover { border-color: var(--accent); background: var(--accent-soft); }
+    footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="kicker">Практическая работа по дисциплине «Статистический анализ» · OULAD · Модуль BBB</div>
+      <h1>Прогнозирование риска неуспешного завершения дистанционного курса и формирование индивидуальных рекомендаций</h1>
+      <p>Момент прогноза — конец дня 27 (первые 4 недели). Обучение и настройка — поток 2013J, проверка — поток 2014J.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="./Отчет_прогнозирование_риска_OULAD.pdf">Открыть отчёт (PDF)</a>
+        <a class="btn btn-ghost" href="./Краткий_обзор_что_защищать.pdf">Краткий обзор (PDF)</a>
+        <a class="btn btn-ghost" href="./Гайд_по_защите.pdf">Гайд по защите (PDF)</a>
+        <a class="btn btn-ghost" href="./OULAD_risk_prediction.ipynb">Ноутбук (.ipynb)</a>
+      </div>
+    </header>
+
+    <div class="grid-4">
+      <div class="kpi">
+        <div class="label">Аналитическая выборка</div>
+        <div class="val">1834 / 1786</div>
+        <div class="sub">студентов в 2013J / 2014J (доля риска 41,6 % и 35,6 %)</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Манн—Уитни (активные дни)</div>
+        <div class="val">Δ = 0,364</div>
+        <div class="sub">медианы 8 vs 4 дня, p = 1,3·10⁻⁴⁰</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Качество на тесте (2014J)</div>
+        <div class="val">AUC 0,647 / 0,657</div>
+        <div class="sub">AP: 0,563 (LogReg) и 0,568 (MLP), интервалы перекрываются</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Расширенные признаки</div>
+        <div class="val">AUC 0,690</div>
+        <div class="sub">AP растёт до 0,598 (5-fold CV на 2013J: 0,751)</div>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>Сравнение моделей на тестовом потоке 2014J</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Модель / режим</th>
+            <th>Порог</th>
+            <th>Предупреждено</th>
+            <th>Полнота (Recall)</th>
+            <th>Точность (Precision)</th>
+            <th>F1</th>
+            <th>AP (95 % ДИ)</th>
+            <th>ROC AUC</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Логистическая регрессия (макс. F1 на валидации)</td>
+            <td>0,352</td>
+            <td>1586</td>
+            <td>0,945</td>
+            <td>0,378</td>
+            <td>0,540</td>
+            <td>0,563 [0,525; 0,600]</td>
+            <td>0,647</td>
+          </tr>
+          <tr>
+            <td>MLP (32, 16) (макс. F1 на валидации)</td>
+            <td>0,324</td>
+            <td>1563</td>
+            <td>0,939</td>
+            <td>0,381</td>
+            <td>0,542</td>
+            <td>0,568 [0,528; 0,605]</td>
+            <td>0,657</td>
+          </tr>
+          <tr>
+            <td>Логистическая регрессия («топ-20 % по риску»)</td>
+            <td>0,631</td>
+            <td>358</td>
+            <td>0,328</td>
+            <td>0,581</td>
+            <td>0,419</td>
+            <td>0,563</td>
+            <td>0,647</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Визуализации</h2>
+      <div class="figs">
+        <figure>
+          <img src="./figures/weekly_activity.png" alt="Активность по неделям">
+          <figcaption>Рисунок 1. Суммарные обращения к платформе по неделям курса, модуль BBB.</figcaption>
+        </figure>
+        <figure>
+          <img src="./figures/active_days_by_result.png" alt="Активные дни по итогу курса">
+          <figcaption>Рисунок 2. Число активных дней за первые 4 недели по итогу курса, поток 2013J.</figcaption>
+        </figure>
+        <figure>
+          <img src="./figures/pr_curve.png" alt="PR-кривая на потоке 2014J">
+          <figcaption>Рисунок 3. Кривая Precision–Recall на тестовом потоке 2014J.</figcaption>
+        </figure>
+        <figure>
+          <img src="./figures/feature_importance.png" alt="Важность признаков">
+          <figcaption>Рисунок 4. Перестановочная важность признаков (логистическая регрессия, валидация 2013J).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Три примера работы прототипа (поток 2014J)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Студент</th>
+            <th>Риск</th>
+            <th>Наблюдаемый факт</th>
+            <th>Правило</th>
+            <th>Рекомендация</th>
+            <th>Итог</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>645248</td>
+            <td><span class="badge badge-warn">0,943</span></td>
+            <td>2 акт. дня, 57 кликов, 1 просрочка, 9 дн. пауза</td>
+            <td><code>overdue</code></td>
+            <td>Задание 15020 (срок — день 19) не сдано к концу 27-го дня. Уточнить возможность сдачи у преподавателя и составить план.</td>
+            <td>Withdrawn</td>
+          </tr>
+          <tr>
+            <td>691122</td>
+            <td><span class="badge badge-warn">0,806</span></td>
+            <td>3 акт. дня, 103 клика, 0 просрочек, 9 дн. пауза</td>
+            <td><code>inactive</code></td>
+            <td>За последние 7 дней нет обращений, просрочек нет. Вернуться к материалам недели; преподавателю проверить трудности/доступ.</td>
+            <td>Pass</td>
+          </tr>
+          <tr>
+            <td>626159</td>
+            <td><span class="badge badge-ok">0,194</span></td>
+            <td>28 акт. дней, 1618 кликов, 0 просрочек, пауза 0 дн.</td>
+            <td><code>low_risk</code></td>
+            <td>Все задания до 27-го дня сданы, риск ниже порога. Ближайшее задание — 15021 (TMA), срок — день 54 курса.</td>
+            <td>Pass</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Материалы и исходный код</h2>
+      <div class="files-list">
+        <a class="file-item" href="./Отчет_прогнозирование_риска_OULAD.pdf"><span>Отчёт (PDF)</span><span>↓</span></a>
+        <a class="file-item" href="./Отчет_прогнозирование_риска_OULAD.docx"><span>Отчёт (DOCX)</span><span>↓</span></a>
+        <a class="file-item" href="./Краткий_обзор_что_защищать.pdf"><span>Краткий обзор (PDF)</span><span>↓</span></a>
+        <a class="file-item" href="./Гайд_по_защите.pdf"><span>Гайд по защите (PDF)</span><span>↓</span></a>
+        <a class="file-item" href="./OULAD_risk_prediction.ipynb"><span>Jupyter Notebook (.ipynb)</span><span>↓</span></a>
+        <a class="file-item" href="./analysis.py"><span>Скрипт расчёта (analysis.py)</span><span>↓</span></a>
+        <a class="file-item" href="./results.json"><span>Числовые результаты (results.json)</span><span>↓</span></a>
+      </div>
+    </section>
+
+    <footer>
+      Данные: Open University Learning Analytics Dataset (OULAD), модуль BBB (2013J / 2014J). Воспроизводимый расчёт при <code>random_state = 42</code>.
+    </footer>
+  </div>
+</body>
+</html>

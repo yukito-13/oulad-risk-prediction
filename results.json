@@ -1,0 +1,527 @@
+{
+  "dataset": {
+    "module": "BBB",
+    "train": "2013J",
+    "test": "2014J",
+    "cutoff_day": 27,
+    "total_students_module": {
+      "2013J": 2237,
+      "2014J": 2292
+    },
+    "dropped": {
+      "2013J": 403,
+      "2014J": 506
+    },
+    "dropped_reasons": {
+      "2013J": {
+        "unregistered_by_cutoff": 402,
+        "registered_after_cutoff": 1
+      },
+      "2014J": {
+        "unregistered_by_cutoff": 505,
+        "registered_after_cutoff": 1
+      }
+    },
+    "cohort": {
+      "2013J": 1834,
+      "2014J": 1786
+    },
+    "final_result_cohort": {
+      "2013J": {
+        "Pass": 896,
+        "Fail": 519,
+        "Withdrawn": 244,
+        "Distinction": 175
+      },
+      "2014J": {
+        "Pass": 971,
+        "Fail": 391,
+        "Withdrawn": 244,
+        "Distinction": 180
+      }
+    },
+    "final_result_all": {
+      "2013J": {
+        "Pass": 896,
+        "Withdrawn": 644,
+        "Fail": 521,
+        "Distinction": 176
+      },
+      "2014J": {
+        "Pass": 972,
+        "Withdrawn": 749,
+        "Fail": 391,
+        "Distinction": 180
+      }
+    },
+    "positive_share": {
+      "2013J": 0.41603053435114506,
+      "2014J": 0.3555431131019037
+    },
+    "overlap_students": 30,
+    "overlap_removed_from_train": 30
+  },
+  "descriptive": {
+    "2013J": {
+      "n": 1834,
+      "zero_activity": 145,
+      "zero_activity_share": 0.07906215921483097,
+      "active_days": {
+        "mean": 8.110687022900763,
+        "median": 7.0,
+        "q1": 3.0,
+        "q3": 12.0,
+        "iqr": 9.0,
+        "min": 0.0,
+        "max": 28.0
+      },
+      "total_clicks": {
+        "mean": 142.56979280261723,
+        "median": 80.0,
+        "q1": 24.0,
+        "q3": 164.75,
+        "iqr": 140.75,
+        "max": 4114.0
+      },
+      "by_result": {
+        "Distinction": {
+          "n": 175,
+          "active_days_median": 11.0,
+          "clicks_median": 134.0,
+          "zero_activity": 1
+        },
+        "Fail": {
+          "n": 519,
+          "active_days_median": 4.0,
+          "clicks_median": 36.0,
+          "zero_activity": 82
+        },
+        "Pass": {
+          "n": 896,
+          "active_days_median": 8.0,
+          "clicks_median": 96.0,
+          "zero_activity": 31
+        },
+        "Withdrawn": {
+          "n": 244,
+          "active_days_median": 5.0,
+          "clicks_median": 59.0,
+          "zero_activity": 31
+        }
+      },
+      "overdue": {
+        "0": 1641,
+        "1": 193
+      },
+      "n_due_max": 1
+    },
+    "2014J": {
+      "n": 1786,
+      "zero_activity": 61,
+      "zero_activity_share": 0.0341545352743561,
+      "active_days": {
+        "mean": 7.035834266517357,
+        "median": 6.0,
+        "q1": 4.0,
+        "q3": 9.0,
+        "iqr": 5.0,
+        "min": 0.0,
+        "max": 28.0
+      },
+      "total_clicks": {
+        "mean": 129.37569988801792,
+        "median": 96.0,
+        "q1": 43.0,
+        "q3": 167.0,
+        "iqr": 124.0,
+        "max": 1618.0
+      },
+      "by_result": {
+        "Distinction": {
+          "n": 180,
+          "active_days_median": 8.0,
+          "clicks_median": 135.5,
+          "zero_activity": 1
+        },
+        "Fail": {
+          "n": 391,
+          "active_days_median": 5.0,
+          "clicks_median": 68.0,
+          "zero_activity": 29
+        },
+        "Pass": {
+          "n": 971,
+          "active_days_median": 6.0,
+          "clicks_median": 108.0,
+          "zero_activity": 12
+        },
+        "Withdrawn": {
+          "n": 244,
+          "active_days_median": 5.0,
+          "clicks_median": 74.5,
+          "zero_activity": 19
+        }
+      },
+      "overdue": {
+        "0": 1674,
+        "1": 112
+      },
+      "n_due_max": 1
+    }
+  },
+  "weekly_clicks": {
+    "2013J": [
+      [
+        0,
+        76866
+      ],
+      [
+        7,
+        65370
+      ],
+      [
+        14,
+        72479
+      ],
+      [
+        21,
+        46758
+      ]
+    ],
+    "2014J": [
+      [
+        0,
+        72734
+      ],
+      [
+        7,
+        56772
+      ],
+      [
+        14,
+        57655
+      ],
+      [
+        21,
+        43904
+      ]
+    ]
+  },
+  "mwu": {
+    "n_success": 1071,
+    "n_risk": 763,
+    "median_success": 8.0,
+    "q1_success": 5.0,
+    "q3_success": 14.0,
+    "median_risk": 4.0,
+    "q1_risk": 1.0,
+    "q3_risk": 9.0,
+    "U": 557476.5,
+    "p_value": 1.3231795882507842e-40,
+    "cliffs_delta": 0.36440264179066123
+  },
+  "split": {
+    "train": 1262,
+    "val": 542,
+    "test": 1786,
+    "pos_train": 0.40649762282091917,
+    "pos_val": 0.4059040590405904,
+    "pos_test": 0.3555431131019037
+  },
+  "models": {
+    "logreg": {
+      "val_ap": 0.6416056479117179,
+      "val_f1_at_best": 0.632996632996633,
+      "threshold_f1": 0.351823,
+      "threshold_recall80": 0.370166,
+      "test": {
+        "model": "logreg",
+        "threshold": 0.351823,
+        "recall": 0.9448818897637795,
+        "precision": 0.37831021437578816,
+        "f1": 0.540297163439892,
+        "average_precision": 0.5632677909096213,
+        "roc_auc": 0.6473966492676686,
+        "tn": 165,
+        "fp": 986,
+        "fn": 35,
+        "tp": 600,
+        "n": 1786,
+        "positives": 635
+      },
+      "test_recall_mode": {
+        "model": "logreg",
+        "threshold": 0.370166,
+        "recall": 0.9102362204724409,
+        "precision": 0.380513495720869,
+        "f1": 0.5366759517177344,
+        "average_precision": 0.5632677909096213,
+        "roc_auc": 0.6473966492676686,
+        "tn": 210,
+        "fp": 941,
+        "fn": 57,
+        "tp": 578,
+        "n": 1786,
+        "positives": 635
+      },
+      "ap_ci95": [
+        0.5249486064265252,
+        0.6002355934871464
+      ],
+      "capacity_top20": {
+        "model": "logreg top20",
+        "threshold": 0.6314699160315776,
+        "recall": 0.32755905511811023,
+        "precision": 0.5810055865921788,
+        "f1": 0.418932527693857,
+        "average_precision": 0.5632677909096213,
+        "roc_auc": 0.6473966492676686,
+        "tn": 1001,
+        "fp": 150,
+        "fn": 427,
+        "tp": 208,
+        "n": 1786,
+        "positives": 635,
+        "warned": 358
+      }
+    },
+    "mlp": {
+      "val_ap": 0.6255920630847467,
+      "val_f1_at_best": 0.6067073170731707,
+      "threshold_f1": 0.324461,
+      "threshold_recall80": 0.379838,
+      "test": {
+        "model": "mlp",
+        "threshold": 0.324461,
+        "recall": 0.9385826771653544,
+        "precision": 0.38131797824696095,
+        "f1": 0.5423111919927207,
+        "average_precision": 0.5675031970724159,
+        "roc_auc": 0.657058908036148,
+        "tn": 184,
+        "fp": 967,
+        "fn": 39,
+        "tp": 596,
+        "n": 1786,
+        "positives": 635
+      },
+      "test_recall_mode": {
+        "model": "mlp",
+        "threshold": 0.379838,
+        "recall": 0.8551181102362204,
+        "precision": 0.39985272459499266,
+        "f1": 0.5449071751128951,
+        "average_precision": 0.5675031970724159,
+        "roc_auc": 0.657058908036148,
+        "tn": 336,
+        "fp": 815,
+        "fn": 92,
+        "tp": 543,
+        "n": 1786,
+        "positives": 635
+      },
+      "ap_ci95": [
+        0.5282331988405781,
+        0.6052103211908444
+      ],
+      "n_iter": 39,
+      "layers": "(32, 16)",
+      "capacity_top20": {
+        "model": "mlp top20",
+        "threshold": 0.5280743418122853,
+        "recall": 0.31811023622047246,
+        "precision": 0.5642458100558659,
+        "f1": 0.4068479355488419,
+        "average_precision": 0.5675031970724159,
+        "roc_auc": 0.657058908036148,
+        "tn": 995,
+        "fp": 156,
+        "fn": 433,
+        "tp": 202,
+        "n": 1786,
+        "positives": 635,
+        "warned": 358
+      }
+    }
+  },
+  "logreg_coefs": {
+    "log_total_clicks": 0.634054040431844,
+    "log_content_clicks": -0.630992779528621,
+    "overdue": 0.5172321320541232,
+    "log_clicks_w2": -0.38045620034162786,
+    "log_forum_clicks": -0.36350296515043184,
+    "distinct_sites": 0.29474264026940167,
+    "log_clicks_w4": -0.21004808705893005,
+    "active_days": 0.14869750335528753,
+    "days_since_last_activity": 0.11307860507386458,
+    "log_clicks_w1": -0.10280550219525468,
+    "log_clicks_w3": -0.02885163043832461
+  },
+  "examples": [
+    {
+      "case": "overdue",
+      "id_student": 645248,
+      "risk_lr": 0.9429284688556612,
+      "risk_mlp": 0.7972420291915415,
+      "threshold": 0.351823,
+      "final_result": "Withdrawn",
+      "features": {
+        "active_days": 2.0,
+        "total_clicks": 57.0,
+        "distinct_sites": 24.0,
+        "clicks_w1": 18.0,
+        "clicks_w2": 0.0,
+        "clicks_w3": 39.0,
+        "clicks_w4": 0.0,
+        "days_since_last_activity": 9.0,
+        "n_due": 1,
+        "overdue": 1,
+        "on_time": 0,
+        "forum_clicks": 0.0
+      },
+      "rule": "overdue",
+      "recommendation": "Задание 15020 (срок — день 19 курса) к концу 27-го дня не сдано. Уточните у преподавателя, можно ли его ещё сдать, и обсудите план по оставшимся работам.",
+      "risk_band": "высокий"
+    },
+    {
+      "case": "inactive",
+      "id_student": 691122,
+      "risk_lr": 0.8063955209082756,
+      "risk_mlp": 0.48024554722573853,
+      "threshold": 0.351823,
+      "final_result": "Pass",
+      "features": {
+        "active_days": 3.0,
+        "total_clicks": 103.0,
+        "distinct_sites": 30.0,
+        "clicks_w1": 2.0,
+        "clicks_w2": 0.0,
+        "clicks_w3": 101.0,
+        "clicks_w4": 0.0,
+        "days_since_last_activity": 9.0,
+        "n_due": 1,
+        "overdue": 0,
+        "on_time": 1,
+        "forum_clicks": 0.0
+      },
+      "rule": "inactive",
+      "recommendation": "За последние семь дней нет обращений к платформе, просроченных заданий нет. Вернитесь к материалам текущей недели; преподавателю стоит уточнить, нет ли у студента трудностей с доступом или с обучением.",
+      "risk_band": "высокий"
+    },
+    {
+      "case": "low_risk",
+      "id_student": 626159,
+      "risk_lr": 0.19408648376051704,
+      "risk_mlp": 0.1441016938931629,
+      "threshold": 0.351823,
+      "final_result": "Pass",
+      "features": {
+        "active_days": 28.0,
+        "total_clicks": 1618.0,
+        "distinct_sites": 29.0,
+        "clicks_w1": 766.0,
+        "clicks_w2": 478.0,
+        "clicks_w3": 181.0,
+        "clicks_w4": 193.0,
+        "days_since_last_activity": 0.0,
+        "n_due": 1,
+        "overdue": 0,
+        "on_time": 1,
+        "forum_clicks": 1138.0
+      },
+      "rule": "low_risk",
+      "recommendation": "Все задания со сроком до 27-го дня сданы, риск ниже порога. Ближайшее задание — 15021 (TMA), срок — день 54 курса.",
+      "risk_band": "ниже порога"
+    }
+  ],
+  "upcoming_assessment": {
+    "2013J": {
+      "id_assessment": 14997,
+      "type": "TMA",
+      "date": 47,
+      "weight": 18.0
+    },
+    "2014J": {
+      "id_assessment": 15021,
+      "type": "TMA",
+      "date": 54,
+      "weight": 10.0
+    }
+  },
+  "rule_counts": {
+    "watch": 1049,
+    "inactive": 425,
+    "low_risk": 200,
+    "overdue": 112,
+    "low_risk_overdue": 0
+  },
+  "thresholds": {
+    "logreg": 0.351823,
+    "mlp": 0.324461
+  },
+  "extended_features": {
+    "cv_auc_2013J": 0.750525898485561,
+    "test_auc": 0.6904294109196385,
+    "test_ap": 0.5984344856650192,
+    "columns": [
+      "active_days",
+      "log_total_clicks",
+      "distinct_sites",
+      "log_clicks_w1",
+      "log_clicks_w2",
+      "log_clicks_w3",
+      "log_clicks_w4",
+      "overdue",
+      "days_since_last_activity",
+      "log_forum_clicks",
+      "log_content_clicks",
+      "num_of_prev_attempts",
+      "studied_credits",
+      "highest_education_HE Qualification",
+      "highest_education_Lower Than A Level",
+      "highest_education_No Formal quals",
+      "highest_education_Post Graduate Qualification",
+      "imd_band_10-20",
+      "imd_band_20-30%",
+      "imd_band_30-40%",
+      "imd_band_40-50%",
+      "imd_band_50-60%",
+      "imd_band_60-70%",
+      "imd_band_70-80%",
+      "imd_band_80-90%",
+      "imd_band_90-100%",
+      "imd_band_NA",
+      "age_band_35-55",
+      "age_band_55<=",
+      "gender_M",
+      "disability_Y"
+    ]
+  },
+  "n_features": 11,
+  "features": [
+    "active_days",
+    "log_total_clicks",
+    "distinct_sites",
+    "log_clicks_w1",
+    "log_clicks_w2",
+    "log_clicks_w3",
+    "log_clicks_w4",
+    "overdue",
+    "days_since_last_activity",
+    "log_forum_clicks",
+    "log_content_clicks"
+  ],
+  "permutation_importance": {
+    "log_content_clicks": 0.07226813946922647,
+    "log_forum_clicks": 0.04470461603613782,
+    "log_clicks_w2": 0.03981437041219654,
+    "overdue": 0.03848496612083573,
+    "log_total_clicks": 0.028695299265951473,
+    "distinct_sites": 0.02400338791643144,
+    "log_clicks_w4": 0.016424336533032224,
+    "active_days": 0.005774632975719995,
+    "log_clicks_w1": 0.0010008469791079112,
+    "log_clicks_w3": 0.000660996612083603,
+    "days_since_last_activity": 0.00047466120835694127
+  }
+}
