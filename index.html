@@ -15,6 +15,8 @@
       --border: #dde5ef;
       --ok: #1d6f42;
       --warn: #a64b00;
+      --danger-soft: #fdf2f2;
+      --danger: #9b1c1c;
     }
     * { box-sizing: border-box; }
     body {
@@ -22,7 +24,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.6;
     }
     .wrap {
       max-width: 1060px;
@@ -90,13 +92,30 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 22px 24px;
+      padding: 24px 26px;
       margin-bottom: 20px;
     }
     h2 {
-      margin: 0 0 12px;
+      margin: 0 0 14px;
       font-size: 18px;
       color: var(--accent);
+    }
+    h3 {
+      margin: 18px 0 10px;
+      font-size: 15.5px;
+      color: var(--text);
+    }
+    p {
+      margin: 0 0 12px;
+      font-size: 14.5px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      background: #f0f4f9;
+      padding: 2px 5px;
+      border-radius: 4px;
+      color: #163a5c;
     }
     table {
       width: 100%;
@@ -106,8 +125,9 @@
     }
     th, td {
       border: 1px solid var(--border);
-      padding: 8px 10px;
+      padding: 9px 11px;
       text-align: left;
+      vertical-align: top;
     }
     th { background: var(--accent-soft); font-weight: 600; }
     tr:nth-child(even) td { background: #fafcff; }
@@ -131,27 +151,27 @@
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
+      white-space: nowrap;
     }
     .badge-warn { background: #fff0e5; color: var(--warn); }
     .badge-ok { background: #e8f6ee; color: var(--ok); }
-    .files-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 10px;
+    .badge-excl { background: var(--danger-soft); color: var(--danger); }
+    .proof-box {
+      background: #f8fafd;
+      border-left: 3.5px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 0 8px 8px 0;
+      margin-top: 16px;
+      font-size: 14px;
     }
-    .file-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      text-decoration: none;
-      color: var(--text);
-      font-size: 13.5px;
-      background: #fcfdff;
+    .proof-list {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      font-size: 14px;
     }
-    .file-item:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .proof-list li {
+      margin-bottom: 10px;
+    }
     footer {
       text-align: center;
       font-size: 12.5px;
@@ -169,8 +189,6 @@
       <div class="actions">
         <a class="btn btn-primary" href="./Отчет_прогнозирование_риска_OULAD.pdf">Открыть отчёт (PDF)</a>
         <a class="btn btn-ghost" href="./Краткий_обзор_что_защищать.pdf">Краткий обзор (PDF)</a>
-        <a class="btn btn-ghost" href="./Гайд_по_защите.pdf">Гайд по защите (PDF)</a>
-        <a class="btn btn-ghost" href="./OULAD_risk_prediction.ipynb">Ноутбук (.ipynb)</a>
       </div>
     </header>
 
@@ -196,6 +214,63 @@
         <div class="sub">AP растёт до 0,598 (5-fold CV на 2013J: 0,751)</div>
       </div>
     </div>
+
+    <section class="card" id="dataset-selection">
+      <h2>Методология формирования признакового пространства: редукция схемы OULAD (выбор 3 таблиц из 5)</h2>
+      <p>
+        Исходная реляционная модель данных Open University Learning Analytics Dataset (OULAD) на уровне индивидуальных записей студентов 
+        включает <strong>5 сущностей</strong> (<code>studentInfo</code>, <code>studentVle</code>, <code>studentAssessment</code>, <code>studentRegistration</code>, <code>vle</code>), 
+        дополняемых метаданными курсов и контрольных точек (<code>courses</code>, <code>assessments</code>). 
+        В рамках строгого ограничения на горизонт прогнозирования (<em>t</em> &le; 27 дней от начала семестра для потоков <code>2013J</code> и <code>2014J</code> модуля <code>BBB</code>) 
+        была проведена формальная селекция источников данных: в аналитический контур включены <strong>3 целевые таблицы</strong>, а <strong>2 таблицы</strong> исключены на основании критериев информационной валидности и отсутствия утечек.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Сущность OULAD</th>
+            <th>Статус</th>
+            <th>Роль в модели / Формальное основание решения</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>studentInfo</code></td>
+            <td><span class="badge badge-ok">Включена (1/3)</span></td>
+            <td><strong>Базовый контур и целевая переменная.</strong> Определяет состав когорт <code>2013J</code> (<em>N</em> = 1834) и <code>2014J</code> (<em>N</em> = 1786), задаёт бинарный целевой отклик <code>final_result</code> (<em>Fail / Withdrawn</em> = 1 против <em>Pass / Distinction</em> = 0) и содержит стратификационные социально-демографические ковариаты (предыдущие попытки <code>num_of_prev_attempts</code>, уровень образования, индекс депривации <code>imd_band</code>).</td>
+          </tr>
+          <tr>
+            <td><code>studentVle</code></td>
+            <td><span class="badge badge-ok">Включена (2/3)</span></td>
+            <td><strong>Динамический поведенческий контур.</strong> Фиксирует временные ряды кликов в виртуальной образовательной среде (VLE) в окне <em>t</em> &isin; [&minus;30, 27]. Позволяет вычислить ключевые предикторы вовлечённости: число активных дней (<em>p</em> = 1,3&middot;10<sup>&minus;40</sup> по критерию Манна—Уитни), суммарную интенсивность обращений и длительность последней паузы активности.</td>
+          </tr>
+          <tr>
+            <td><code>studentAssessment</code></td>
+            <td><span class="badge badge-ok">Включена (3/3)</span></td>
+            <td><strong>Контур ранней академической результативности.</strong> Отражает своевременность и факт сдачи первого контрольного задания (TMA, срок сдачи — день 19) до контрольной отсечки 27-го дня. Формирует ортогональный признак академической дисциплины (наличие просрочки <code>overdue</code>), критичный для генерации персонализированных интервенций.</td>
+          </tr>
+          <tr>
+            <td><code>studentRegistration</code></td>
+            <td><span class="badge badge-excl">Исключена (1/2)</span></td>
+            <td><strong>Устранение утечки целевой переменной (Target Leakage).</strong> Содержит атрибут <code>date_unregistration</code> (точная дата отчисления). Включение этой таблицы приводит к детерминированному подглядыванию в будущее при формировании класса <em>Withdrawn</em>, что делает модель непригодной для реального проспективного скрининга. Поле <code>date_registration</code> дублирует факт зачисления в <code>studentInfo</code> и не несёт значимой прогностической дисперсии.</td>
+          </tr>
+          <tr>
+            <td><code>vle</code></td>
+            <td><span class="badge badge-excl">Исключена (2/2)</span></td>
+            <td><strong>Предотвращение разреженности и мультиколлинеарности.</strong> Декомпозиция взаимодействий по 20 типам учебных ресурсов (<code>activity_type</code>: <code>oucontent</code>, <code>forumng</code>, <code>subpage</code> и др.) в раннем 4-недельном окне порождает разреженную матрицу признаков (доля нулевых значений &gt; 85 %), поскольку значительная часть типов контента активируется преподавателями на более поздних этапах курса. Агрегация на уровне <code>studentVle</code> сохраняет информативность поведенческого сигнала без роста размерности и риска переобучения на межпотоковом сдвиге (<code>2013J</code> &rarr; <code>2014J</code>).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="proof-box">
+        <strong>Научное доказательство достаточности выбранного базиса (3 из 5):</strong>
+        <ul class="proof-list">
+          <li><strong>Принцип временной каузальности (Point-in-Time Validity):</strong> Объединение <code>studentInfo</code>, <code>studentVle</code> и <code>studentAssessment</code> с жёсткой фильтрацией событий по условию <em>date</em> &le; 27 гарантирует отсутствие ретроспективных искажений и утечек (в отличие от <code>studentRegistration</code>).</li>
+          <li><strong>Полнота описания субъекта обучения:</strong> Выбранная триада охватывает все три фундаментальных измерения образовательного процесса — <em>статический профиль</em> (демография и бэкграунд), <em>процессуальную динамику</em> (ежедневная активность в LMS) и <em>результативную обратную связь</em> (выполнение контрольных мероприятий).</li>
+          <li><strong>Устойчивость при межкогортном переносе (Generalization):</strong> Отказ от высокоразмерной категориальной детализации справочника <code>vle</code> позволил избежать переобучения на специфике структуры контента потока <code>2013J</code> и обеспечил воспроизводимое качество на независимом потоке <code>2014J</code> (ROC AUC = 0,690 для расширенного набора признаков).</li>
+        </ul>
+      </div>
+    </section>
 
     <section class="card">
       <h2>Сравнение моделей на тестовом потоке 2014J</h2>
@@ -309,19 +384,6 @@
           </tr>
         </tbody>
       </table>
-    </section>
-
-    <section class="card">
-      <h2>Материалы и исходный код</h2>
-      <div class="files-list">
-        <a class="file-item" href="./Отчет_прогнозирование_риска_OULAD.pdf"><span>Отчёт (PDF)</span><span>↓</span></a>
-        <a class="file-item" href="./Отчет_прогнозирование_риска_OULAD.docx"><span>Отчёт (DOCX)</span><span>↓</span></a>
-        <a class="file-item" href="./Краткий_обзор_что_защищать.pdf"><span>Краткий обзор (PDF)</span><span>↓</span></a>
-        <a class="file-item" href="./Гайд_по_защите.pdf"><span>Гайд по защите (PDF)</span><span>↓</span></a>
-        <a class="file-item" href="./OULAD_risk_prediction.ipynb"><span>Jupyter Notebook (.ipynb)</span><span>↓</span></a>
-        <a class="file-item" href="./analysis.py"><span>Скрипт расчёта (analysis.py)</span><span>↓</span></a>
-        <a class="file-item" href="./results.json"><span>Числовые результаты (results.json)</span><span>↓</span></a>
-      </div>
     </section>
 
     <footer>
